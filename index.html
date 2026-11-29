@@ -20,10 +20,12 @@
   <!-- ===== 开场封面 ===== -->
   <section class="cover" id="cover" aria-label="开场">
     <div class="cover__grain" aria-hidden="true"></div>
-    <div class="cover__moon" aria-hidden="true"></div>
 
+    <p class="cover__brand"><span class="cover__brand-dot" aria-hidden="true"></span>非遗志 · 中国非物质文化遗产</p>
+
+    <div class="cover__stage">
     <!-- 折扇 -->
-    <div class="cover__art cover__art--fan" data-depth="14" aria-hidden="true">
+    <div class="cover__art cover__art--fan" data-depth="6" aria-hidden="true">
       <svg class="art art--fan" viewBox="0 0 320 220" fill="none">
         <defs>
           <linearGradient id="fanPaper" x1="0" y1="0" x2="0" y2="1">
@@ -53,9 +55,25 @@
         <path d="M154 206 L146 218 M166 206 L174 218" stroke="#3a332b" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round" />
       </svg>
     </div>
-
+    <!-- 古筝 -->
+    <div class="cover__art cover__art--zheng" data-depth="13" aria-hidden="true">
+      <svg class="art art--zheng" viewBox="0 0 440 210" fill="none">
+        <path class="draw" pathLength="1" d="M30 74 L410 44 L410 128 L30 158 Z"
+              fill="#f4ead6" fill-opacity=".75" stroke="#3a332b" stroke-width="1.5" stroke-linejoin="round" />
+        <path class="draw" pathLength="1" d="M30 74 L410 44 L410 128 L30 158 Z" transform="scale(.982) translate(3 3)"
+              stroke="#3a332b" stroke-opacity=".18" stroke-width="1" />
+        <path d="M46 72 L46 157 M394 46.5 L394 125.5" stroke="#3a332b" stroke-opacity=".3" stroke-width="2.6" />
+        <g stroke="#3a332b" stroke-opacity=".5" stroke-width="1">
+          <path d="M30 74 L410 44 M30 81.6 L410 51.6 M30 89.3 L410 59.3 M30 96.9 L410 66.9 M30 104.5 L410 74.5 M30 112.2 L410 82.2 M30 119.8 L410 89.8 M30 127.5 L410 97.5 M30 135.1 L410 105.1 M30 142.7 L410 112.7 M30 150.4 L410 120.4 M30 158 L410 128" />
+        </g>
+        <g stroke="#3a332b" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round">
+          <path d="M94 72.3 L99 63.3 L104 72.3 M120 77.9 L125 68.9 L130 77.9 M146 83.6 L151 74.6 L156 83.6 M172 89.1 L177 80.1 L182 89.1 M198 94.7 L203 85.7 L208 94.7 M224 100.3 L229 91.3 L234 100.3 M250 105.8 L255 96.8 L260 105.8 M276 111.4 L281 102.4 L286 111.4 M302 117 L307 108 L312 117 M328 122.6 L333 113.6 L338 122.6 M354 128.2 L359 119.2 L364 128.2 M380 133.8 L385 124.8 L390 133.8" />
+        </g>
+        <rect x="374" y="96" width="15" height="15" rx="1" fill="#a8322d" fill-opacity=".32" transform="rotate(-4 381 103)" />
+      </svg>
+    </div>
     <!-- 竹笛 -->
-    <div class="cover__art cover__art--flute" data-depth="10" aria-hidden="true">
+    <div class="cover__art cover__art--flute" data-depth="9" aria-hidden="true">
       <svg class="art art--flute" viewBox="0 0 380 96" fill="none">
         <rect class="draw" pathLength="1" x="16" y="32" width="346" height="30" rx="15"
               fill="#f4ead6" stroke="#3a332b" stroke-width="1.7" />
@@ -72,49 +90,29 @@
       </svg>
     </div>
 
-    <!-- 古筝 -->
-    <div class="cover__art cover__art--zheng" data-depth="18" aria-hidden="true">
-      <svg class="art art--zheng" viewBox="0 0 440 210" fill="none">
-        <path class="draw" pathLength="1" d="M30 74 L410 44 L410 128 L30 158 Z"
-              fill="#f4ead6" fill-opacity=".75" stroke="#3a332b" stroke-width="1.5" stroke-linejoin="round" />
-        <path class="draw" pathLength="1" d="M30 74 L410 44 L410 128 L30 158 Z" transform="scale(.982) translate(3 3)"
-              stroke="#3a332b" stroke-opacity=".18" stroke-width="1" />
-        <path d="M46 72 L46 157 M394 46.5 L394 125.5" stroke="#3a332b" stroke-opacity=".3" stroke-width="2.6" />
-        <g stroke="#3a332b" stroke-opacity=".5" stroke-width="1">
-          <path d="M30 74 L410 44 M30 81.6 L410 51.6 M30 89.3 L410 59.3 M30 96.9 L410 66.9 M30 104.5 L410 74.5 M30 112.2 L410 82.2 M30 119.8 L410 89.8 M30 127.5 L410 97.5 M30 135.1 L410 105.1 M30 142.7 L410 112.7 M30 150.4 L410 120.4 M30 158 L410 128" />
-        </g>
-        <g stroke="#3a332b" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round">
-          <path d="M94 72.3 L99 63.3 L104 72.3 M120 77.9 L125 68.9 L130 77.9 M146 83.6 L151 74.6 L156 83.6 M172 89.1 L177 80.1 L182 89.1 M198 94.7 L203 85.7 L208 94.7 M224 100.3 L229 91.3 L234 100.3 M250 105.8 L255 96.8 L260 105.8 M276 111.4 L281 102.4 L286 111.4 M302 117 L307 108 L312 117 M328 122.6 L333 113.6 L338 122.6 M354 128.2 L359 119.2 L364 128.2 M380 133.8 L385 124.8 L390 133.8" />
-        </g>
-        <rect x="374" y="96" width="15" height="15" rx="1" fill="#a8322d" fill-opacity=".32" transform="rotate(-4 381 103)" />
-      </svg>
+      <h1 class="fan" id="fanText" aria-label="和我一起，巡游非遗文化">
+        <span class="fan__char" data-line="1" style="--i:0"><span class="ch">和</span></span>
+        <span class="fan__char" data-line="1" style="--i:1"><span class="ch">我</span></span>
+        <span class="fan__char" data-line="1" style="--i:2"><span class="ch">一</span></span>
+        <span class="fan__char" data-line="1" style="--i:3"><span class="ch">起</span></span>
+        <span class="fan__char" data-line="2" style="--i:4"><span class="ch">巡</span></span>
+        <span class="fan__char" data-line="2" style="--i:5"><span class="ch">游</span></span>
+        <span class="fan__char" data-line="2" style="--i:6"><span class="ch">非</span></span>
+        <span class="fan__char" data-line="2" style="--i:7"><span class="ch">遗</span></span>
+        <span class="fan__char" data-line="2" style="--i:8"><span class="ch">文</span></span>
+        <span class="fan__char" data-line="2" style="--i:9"><span class="ch">化</span></span>
+      </h1>
     </div>
 
-    <div class="cover__seal" aria-hidden="true"><span>巡</span><span>游</span></div>
-
-    <div class="cover__inner">
-      <p class="cover__eyebrow">非遗志 · 中国非物质文化遗产</p>
-
-      <h1 class="cover__title">
-        <span class="line line--1">
-          <span class="ch" style="--i:0">和</span><span class="ch" style="--i:1">我</span><span class="ch" style="--i:2">一</span><span class="ch" style="--i:3">起</span>
-        </span>
-        <span class="line line--2">
-          <span class="ch" style="--i:4">巡</span><span class="ch" style="--i:5">游</span><span class="ch" style="--i:6">非</span><span class="ch" style="--i:7">遗</span><span class="ch" style="--i:8">文</span><span class="ch" style="--i:9">化</span>
-        </span>
-      </h1>
-
-      <p class="cover__sub">
-        一折扇、一支笛、一张琴——从指尖开始，<br class="br-pc">走进一千年的日常。
-      </p>
-
+    <div class="cover__actions">
       <button class="enter-btn" id="enterBtn" type="button">
         <span class="enter-btn__label">进入展馆</span>
         <span class="enter-btn__arrow" aria-hidden="true">→</span>
       </button>
-
       <p class="cover__hint">按下按钮，开启巡游</p>
     </div>
+
+    <div class="cover__seal" aria-hidden="true"><span>巡</span><span>游</span></div>
   </section>
 
   <header class="site-header" id="siteHeader">

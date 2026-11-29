@@ -123,9 +123,57 @@
     });
   }
 
-  /* ---------- 6. 初始化 ---------- */
+  /* ---------- 6. 扇面排版 ---------- */
+  /* 把两行标题按两条同心弧排成扇面，每字沿半径旋转；圆心与折扇线稿对齐 */
+  function layoutFan() {
+    var fan = document.getElementById("fanText");
+    if (!fan) return;
+    var chars = fan.querySelectorAll(".fan__char");
+    if (!chars.length) return;
+
+    var cs = window.getComputedStyle(fan);
+    var r1 = parseFloat(cs.getPropertyValue("--r1")) || 306;
+    var r2 = parseFloat(cs.getPropertyValue("--r2")) || 424;
+    var sp = parseFloat(cs.getPropertyValue("--sp")) || 88;
+    var radius = { "1": r1, "2": r2 };
+
+    var groups = {};
+    Array.prototype.forEach.call(chars, function (el) {
+      var line = el.getAttribute("data-line") || "2";
+      (groups[line] = groups[line] || []).push(el);
+    });
+
+    Object.keys(groups).forEach(function (line) {
+      var arr = groups[line];
+      var R = radius[line] || r2;
+      var n = arr.length;
+      var step = sp / R; /* 弧度：相邻字的圆心角 */
+
+      arr.forEach(function (el, i) {
+        var th = (i - (n - 1) / 2) * step;
+        var dx = R * Math.sin(th);
+        var dy = -R * Math.cos(th);
+        el.style.transform =
+          "translate(-50%,-50%) translate(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px)" +
+          " rotate(" + (th * 180 / Math.PI).toFixed(3) + "deg)";
+      });
+    });
+  }
+
+  var fanTimer = null;
+  function scheduleFan() {
+    clearTimeout(fanTimer);
+    fanTimer = setTimeout(layoutFan, 120);
+  }
+  window.addEventListener("resize", scheduleFan);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(layoutFan);
+  }
+
+  /* ---------- 7. 初始化 ---------- */
   spawnSparks();
   initParallax();
+  layoutFan();
 
   /* 动画结束后把焦点交给"进入"按钮，方便键盘用户 */
   setTimeout(function () {
