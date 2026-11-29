@@ -18,8 +18,8 @@
   --line: rgba(29, 26, 22, 0.12);
   --line-strong: rgba(29, 26, 22, 0.24);
 
-  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
-  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --serif: "ICH Display", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: "ICH Hand", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
 
   --wrap: 1160px;
   --radius: 4px;
@@ -1472,3 +1472,74 @@ body.is-entered .hero__side { animation: heroUp 1.1s var(--ease) 0.3s both; }
   .cover__sub { max-width: 19em; font-size: 13.5px; line-height: 1.95; }
   .cover__moon { width: 92vw; }
 }
+
+/* =========================================================
+   17. 字体：毛笔大字 + 手写小字
+   ---------------------------------------------------------
+   均使用 OFL 开源字体，已按站点字符子集化（woff2）。
+   若换成自有授权的商业字体（如汉仪尚巍手书W / 国风廉颇简体），
+   把 woff2 放进 assets/fonts/ 并改下面两个 src 即可。
+   ========================================================= */
+@font-face {
+  font-family: "ICH Display";
+  src: url("../fonts/mashanzheng-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ICH Hand";
+  src: url("../fonts/zcool-kuaile-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* 备用小字方案：龙藏体（更文气、更易读），改 :root 的 --sans 即可切换 */
+@font-face {
+  font-family: "ICH Scribe";
+  src: url("../fonts/longcang-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 单字重字体不做伪粗体，避免笔画糊成一团 */
+body { font-synthesis: none; }
+h1, h2, h3, h4,
+.brand__text strong,
+.stat__num,
+.enter-btn,
+.cta p { font-weight: 400; }
+
+/* 毛笔字体自带到书写感，字号与字距略作补偿 */
+.hero__title { letter-spacing: 0.02em; line-height: 1.26; }
+.section__title { letter-spacing: 0.02em; line-height: 1.35; }
+.cover__title .line--1 { letter-spacing: 0.3em; text-indent: 0.3em; }
+
+/* 手写小字在正文里需要更多行距才好读 */
+body { line-height: 1.85; }
+.prose p, .section__intro, .dialog__text, .card__sum, .tl-text, .join-card p { line-height: 2; }
+
+/* ---------- 17.1 中文用毛笔/手写，西文与数字用干净字体 ---------- */
+:root {
+  /* 拉丁字符优先命中前面的字体，中文会自动落到毛笔/手写字体 */
+  --serif: "Georgia", "ICH Display", "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  --sans: "Segoe UI", "Helvetica Neue", Arial, "ICH Hand", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+/* 小字号补偿：手写体在 12px 以下容易糊 */
+.card__meta { font-size: 12.5px; letter-spacing: 0.08em; }
+.cat__desc { font-size: 13.5px; }
+.cat__count { font-size: 11.5px; }
+.tl-text { font-size: 14.5px; }
+.chip { font-size: 14px; }
+.tag { font-size: 12.5px; }
+.dialog__facts dt { font-size: 11.5px; }
+.dialog__cat { letter-spacing: 0.12em; }
+.card__more { font-size: 13px; }
+.cover__eyebrow { letter-spacing: 0.24em; }
+.eyebrow { letter-spacing: 0.18em; }
+
+/* 数字与西文回到正文衬线后，字重补回来 */
+.stat__num { font-weight: 600; }
+.brand__text strong { font-weight: 400; }
